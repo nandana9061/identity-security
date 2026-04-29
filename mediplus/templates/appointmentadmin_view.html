@@ -1,0 +1,39 @@
+{% load static %}
+{% include 'header.html' %}
+
+<div class="container">
+    <h1>USERS LIST</h1>
+    <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            
+            <th scope="col">NAMEt</th>
+            <th scope="col">EMAIL</th>
+            <th scope="col">PHONE</th>
+            <th scope="col">AGE</th>
+            <th scope="col">GENDER</th>
+            <th scope="col">DOCTOR</th>
+
+          </tr>
+        </thead>
+        <tbody>
+            {% for i in res %}
+          <tr>
+            <td>{{i.id}}</td>
+            <td>{{i.patientname}}</td>
+            <td>{{i.patientemail}}</td>
+            <td>{{i.patientphone}}</td>
+            <td>{{i.patientage}}</td>
+            <td>{{i.patientgender}}</td>
+            <td>{{i.patientdoctor}}</td>
+          
+          </tr>
+         {% endfor %}
+        </tbody>
+      </table>
+
+
+</div>
+
+{% include 'footer.html' %}

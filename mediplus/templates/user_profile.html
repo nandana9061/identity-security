@@ -1,0 +1,36 @@
+
+{% load static %}
+{% include 'header.html' %}
+<section style="background-color: #eee;">
+    <div class="container py-5">
+    <div class="row">
+    <div class="col-1g-12">
+    <div class="card mb-4">
+    <div class="card-body text-center">
+    <h2 style="margin: 20px;">MY PROFILE</h2>
+    <img src=" ../media/{{res.userphoto}}" alt="avatar"
+    class="rounded-circle img-fluid" style="width: 150px;height: 150px;">
+    <h5 class="my-3">{{res.username}}</h5>
+    <p class="text-muted mb-1">User</p>
+    <p class="text-muted mb-4">Email : {{res.useremail}}</p>
+    <p class="text-muted mb-4">Phone : {{res.userphone}}</p>
+    <p class="text-muted mbl4">Password : {{res.userpassword}}</p>
+    <p><a href="{% url 'userprofile_update' id=res.id %}"><input type="button" value="update" style="background-color:rgb(0, 138, 230); height:40px; width:80px; color:white; font-size:16px"></a></p>
+    <div class="d-flex justify-content-center mb-2">
+             
+            
+       
+          
+              </div>
+            </div>
+            
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  {% include 'footer.html' %}

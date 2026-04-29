@@ -1,0 +1,80 @@
+{% load static %}
+
+{% include 'header.html' %}
+<!-- Start Appointment -->
+<section class="appointment">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title">
+                    <h2>We Are Always Ready to Help You. Book An Appointment</h2>
+                    <img src="{% static 'img/section-img.png' %}" alt="#">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-12">
+                <form class="form" action="patientupdates/{{res.id}}" method="POST">
+                    {% csrf_token %} 
+                    <div class="row">
+                        <div class="col-lg-8 col-md-8 col-12">
+                           
+                        <div class="col-lg-8 col-md-8 col-12">
+                            <div class="form-group">
+                                <input name="patientname" type="text" placeholder="Name" required value="{{res.patientname}}">
+                            </div>
+                        </div>
+                        <div class="col-lg-8 col-md-8 col-12">
+                            <div class="form-group">
+                                <input name="patientemail" type="email" placeholder="Email" required value="{{res.patientemail}}">
+                            </div>
+                        </div>
+                        <div class="col-lg-8 col-md-8 col-12">
+                            <div class="form-group">
+                                <input name="patientphone" type="text" placeholder="Phone" required value="{{res.patientphone}}">
+                            </div>
+                        </div>
+                        <div class="col-lg-8 col-md-8 col-12">
+                            <div class="form-group">
+                                <input name="patientage" type="number" placeholder="Age" required value="{{res.patientage}}"> 
+                            </div>
+                        </div>
+                        <div class="col-lg-8 col-md-8 col-12">
+                            <div class="form-group">
+                                <label for="Gender">Gender</label>
+                                <label for="male">Male</label>
+                                <input name="patientgender" type="radio" value="male">
+                                <label for="female">Female</label>
+                                <input name="patientgender" type="radio" value="female">
+                            </div>
+                        </div>
+                        <div class="col-lg-8 col-md-8 col-12">
+                            <div class="form-group">
+                                <select name="patientdoctor" id="cars">
+                                    <option>{{res.patientdoctor}}</option>
+                                   {% for i in result %} 
+                                    <option value="{{i.doctorname}}({{i.specilalisation}})">{{i.doctorname}}({{i.specilalisation}})</option>
+                                   {% endfor %}
+                                  </select>
+                            </div>
+                        </div>
+                    <div class="row">
+                        <div class="col-lg-5 col-md-4 col-12">
+                            <div class="form-group">
+                                <div class="button">
+                                    <button type="submit" class="btn">UPDATE</button>
+                                </div>
+                            </div>
+                        </div>
+                      
+            <div class="col-lg-6 col-md-12 ">
+                <div class="appointment-image">
+                    <img src="{% static 'img/contact-img.png' %}" alt="#">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End Appointment -->
+
+{% include 'footer.html' %}
